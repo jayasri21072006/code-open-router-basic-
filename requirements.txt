@@ -1,0 +1,46 @@
+# AI Resume Architect - backend dependencies (Task 02 / 02.5 / 02.7 / 02.8)
+# Pinned versions installed and import-verified 2026-12-14 in .venv on
+# Python 3.10.11 (32-bit, win32):
+#   pip install fastapi==0.115.6 uvicorn==0.32.1 pydantic==2.9.2 \
+#       python-multipart==0.0.18 pytest==8.3.4 httpx==0.27.2
+#   pip install --no-deps sqlalchemy==2.0.36        <-- see R1 note below
+#   pip install python-docx PyMuPDF pdfplumber python-dotenv reportlab
+# Task 02.8 re-pin:
+# - pydantic 2.9.2 -> 2.14.4 (upgraded in .venv by the successor-SDK install;
+#   FastAPI 0.115.6 + pydantic 2.14.4 verified together via TestClient).
+# - google-generativeai REMOVED (successor-only decision): gemini_service
+#   uses google-genai as primary and falls back to legacy only when the
+#   successor package is absent; successor is installed + live-verified
+#   (gemini-flash-latest), and importing the service does not import the
+#   legacy SDK. google-api-core was never pinned directly (transitive).
+# - cryptography==41.0.7 pinned explicitly: required by successor deps and
+#   verified installable/importable on win32 (newer lines may lack wheels).
+# - httpx 0.27.2 -> 0.29.0 (Task 12 audit: .venv carries 0.29.0 via the
+#   successor install; re-pinned to exact installed, TestClient/pytest green).
+fastapi==0.115.6
+uvicorn==0.32.1
+pydantic==2.14.4
+python-multipart==0.0.18
+sqlalchemy==2.0.36
+pytest==8.3.4
+httpx==0.29.0
+python-docx==1.2.0
+PyMuPDF==1.28.2
+pdfplumber==0.11.10
+google-genai==2.33.0
+cryptography==41.0.7
+python-dotenv==1.2.4
+reportlab==5.1.0
+#
+# R1 (32-bit Python) note - ESCALATION for parent/user decision:
+# SQLAlchemy 2.0.36 declares a hard dependency on `greenlet` when
+# platform_machine == "AMD64" (the OS arch here), but this interpreter is
+# 32-bit Windows (win32), for which greenlet publishes NO wheel (checked
+# 3.5.6/3.1.1/3.0.x/2.0.x/1.1.3: none). A plain `pip install -r
+# requirements.txt` on THIS machine therefore fails building greenlet from
+# source (no MSVC toolchain) - exact failure recorded in the Task 02 report.
+# greenlet is only imported by SQLAlchemy's asyncio extension, which this
+# codebase never uses (synchronous sessions only), so sqlalchemy==2.0.36
+# was installed with --no-deps and its sync ORM import/use is verified.
+# On 64-bit Python a plain install resolves greenlet normally. Do NOT
+# "fix" this by installing another Python without user approval.

@@ -1,0 +1,29 @@
+# Environment
+.env
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Node / frontend
+node_modules/
+dist/
+
+# Uploaded & generated documents
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/generated/*
+!storage/generated/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+.pytest_tmp/
+tests/.pw-tmp/

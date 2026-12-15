@@ -1,0 +1,12 @@
+
+> ai-resume-architect-frontend@0.1.0 dev
+> vite --host 127.0.0.1
+
+Port 5173 is in use, trying another one...
+
+  VITE v5.4.11  ready in 357 ms
+
+  ➜  Local:   http://127.0.0.1:5174/
+7:16:37 pm [vite] hmr update /src/pages/Workspace.tsx, /src/index.css
+7:16:37 pm [vite] hmr update /src/App.tsx, /src/index.css
+7:58:42 pm [vite] hmr update /src/index.css, /src/pages/Workspace.tsx, /src/components/JdPanel.tsx, /src/components/GenerationPanel.tsx

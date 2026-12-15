@@ -1,0 +1,17 @@
+Machine Learning Engineer
+
+We are hiring a Machine Learning Engineer to build data-driven products.
+
+Required skills: Python, SQL, Machine Learning, Generative AI
+Preferred skills: Docker, Kubernetes
+
+Experience requirements: 3+ years of experience with Python and SQL.
+
+Responsibilities:
+- Build Machine Learning pipelines in Python
+- Write SQL queries for analysis
+- Ship Generative AI features with FastAPI
+
+Qualifications:
+- Bachelor's degree in Computer Science or a related field
+- Experience with Python, SQL and Machine Learning

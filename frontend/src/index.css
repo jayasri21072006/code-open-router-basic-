@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    /* Subtle violet-tinted wash behind the (light) content area. */
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(99 102 241 / 0.08), transparent 60%),
+      radial-gradient(50rem 26rem at -10% 0%, rgb(139 92 246 / 0.06), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Visible keyboard focus for every interactive control. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper;
+  }
+}
+
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(99 102 241 / 0.14), transparent 60%),
+    radial-gradient(50rem 26rem at -10% 0%, rgb(139 92 246 / 0.10), transparent 55%);
+}
+
+html.dark .bg-paper {
+  background-color: #0f172a !important;
+}
+html.dark .bg-surface {
+  background-color: #1e293b !important;
+}
+html.dark .bg-white,
+html.dark .bg-white\/70,
+html.dark .bg-white\/85 {
+  background-color: #1e293b !important;
+}
+html.dark .text-ink {
+  color: #f1f5f9 !important;
+}
+html.dark .text-muted {
+  color: #94a3b8 !important;
+}
+html.dark .border-line {
+  border-color: #334155 !important;
+}
+
+/* Panel/card entrance: fade + slide up (stagger via inline animation-delay). */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.panel-enter {
+  animation: panel-in 0.45s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+/* Indeterminate progress shimmer (upload/generation/chat waiting states):
+   a moving highlight bar — never a fabricated percentage. */
+@keyframes shimmer-slide {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+.shimmer {
+  animation: shimmer-slide 1.4s ease-in-out infinite;
+}
+
+/* Streaming caret blink (chat token reveal). */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+.caret-blink {
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+/* Respect reduced-motion: kill entrance/shimmer/caret animations and
+   shorten transitions globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
